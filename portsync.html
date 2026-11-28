@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>PortSync · The live digital twin for busy ports</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Instrument+Sans:wght@400;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{--sky:#6ba3dc;--coral:#f4784f;--olive:#a3b26f;--bg:#fbf1e2;--card:#fffaf0;--ink:#2b2d33;--mut:#5d6068;--line:#e2d3b8;--acc:#e2552b;--ok:#5f7d22;--water:#cfe2f5;--quay:#b7ab92;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#142033;--card:#1c2d44;--ink:#f6ecda;--mut:#b4bccb;--line:#2e4259;--acc:#ff8a5c;--ok:#a9c46a;--water:#1f3a58;--quay:#4a5a6e}}
+:root[data-theme="dark"]{--bg:#142033;--card:#1c2d44;--ink:#f6ecda;--mut:#b4bccb;--line:#2e4259;--acc:#ff8a5c;--ok:#a9c46a;--water:#1f3a58;--quay:#4a5a6e}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Instrument Sans',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0}h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}em{color:var(--acc)}
+.mono{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 5vw;background:var(--bg);border-bottom:2px solid var(--ink)}
+nav b{font:800 22px Fraunces,Georgia,serif}nav .l{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--acc)}
+section{padding:60px 5vw;max-width:1180px;margin:auto}.lead{color:var(--mut);max-width:60ch;margin:0 0 24px}
+.hero{background:var(--sky);color:#1d2230}.hero .in{max-width:1180px;margin:auto;padding:48px 5vw;display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,68px);font-weight:800}.hero h1 em{color:#fbf1e2;font-style:italic}.hero p{font-size:18px;max-width:46ch}
+.btn{display:inline-block;font:600 16px 'Instrument Sans',sans-serif;color:#1d2230;background:#f4784f;border:2px solid #1d2230;border-radius:10px;padding:10px 18px;box-shadow:4px 4px 0 #1d2230;text-decoration:none;cursor:pointer}
+.btn.s{background:var(--card);color:var(--ink);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink);padding:6px 12px;font-size:15px}.btn.w{border-color:var(--acc)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.chip{background:#fbf1e2;border:2px solid #1d2230;border-radius:12px;padding:6px 12px}.chip b{font:800 24px Fraunces,Georgia,serif;display:block}
+.hero svg{width:100%;height:auto;border:2px solid #1d2230;border-radius:16px;box-shadow:6px 6px 0 #1d2230}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:820px){.hero .in,.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:16px;box-shadow:4px 4px 0 var(--ink);min-width:0}.card h3{font-size:20px;margin-bottom:6px}.card h2{font-size:18px}
+.num{font:800 40px Fraunces,Georgia,serif;color:var(--acc)}
+.flow{display:flex;flex-wrap:wrap;gap:8px 4px;margin:18px 0}.flow span{background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-size:14px}.flow span:nth-child(odd){background:#f4784f;color:#1d2230}.flow i{font-style:normal;align-self:center}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+select,input{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:6px 10px}
+canvas{width:100%;height:auto;display:block;border-radius:8px}.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}.win{color:var(--ok);font-weight:700}
+#log,#al{margin:0;padding-left:18px;color:var(--mut);font-size:13px}#st{color:var(--mut)}.cmp td,.cmp th{text-align:left;vertical-align:top}.cmp td:last-child{background:#f4784f26}
+.foot{background:var(--sky);color:#1d2230;margin-top:30px;position:relative;overflow:hidden}.foot .in{max-width:1180px;margin:auto;padding:36px 5vw 150px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;position:relative;z-index:2}.foot a{color:#1d2230}.foot svg{position:absolute;left:0;bottom:0;width:100%;height:200px}
+.cp{position:absolute;z-index:3;left:5vw;bottom:12px;font-size:13px;color:#1d2230}
+</style></head><body>
+<nav><b>⚓ PortSync</b><div class="l"><a href="#problem">Problem</a><a href="#how">How it works</a><a href="#demo">Live demo</a><a href="#results">Results</a><a href="#compare">Compare</a><a href="#team">Team</a></div></nav>
+<header class="hero"><div class="in"><div><p class="mono" style="color:#1d2230">NavUtkarsh × Leo Hackathon 2026 · Problem 02</p>
+<h1>Every ship. Every crane. <em>One live view.</em></h1>
+<p>PortSync is a digital twin of a busy port that decides which berth, crane, truck and driver each job should get, and tells you why. Break something and watch it re-plan.</p>
+<p><a class="btn" href="#demo">Try the live twin →</a></p>
+<div class="chips"><div class="chip"><b>−53%</b>priority ship time</div><div class="chip"><b>−16%</b>avg. turnaround</div><div class="chip"><b>−24%</b>crane idle time</div></div>
+<p class="mono" style="color:#1d2230;margin-top:10px">Simulated data · 40 seeded days · see Results</p></div>
+<svg viewBox="0 0 600 420" role="img" aria-label="Illustration of a container ship at a quay with a gantry crane"><rect width="600" height="420" fill="#6ba3dc"/><circle cx="470" cy="80" r="34" fill="#fbf1e2"/>
+<path d="M-10 190C20 140 100 130 140 160 160 120 250 120 270 165 320 158 360 185 350 215H-10Z" fill="#fbf1e2"/><path d="M360 120C380 95 430 95 450 120 490 112 520 130 515 150H360Z" fill="#fbf1e2"/>
+<path d="M0 290C120 270 300 300 600 280V420H0Z" fill="#4f86c4"/><path d="M40 312h120M220 322h160M430 306h130" stroke="#fbf1e2" stroke-width="4" stroke-linecap="round"/>
+<path d="M90 262h300l-30 52H125Z" fill="#f4784f" stroke="#1d2230" stroke-width="3"/>
+<g stroke="#1d2230" stroke-width="3"><rect x="125" y="226" width="50" height="36" fill="#fbf1e2"/><rect x="175" y="226" width="50" height="36" fill="#a3b26f"/><rect x="225" y="226" width="50" height="36" fill="#fbf1e2"/><rect x="275" y="226" width="50" height="36" fill="#a3b26f"/><rect x="150" y="190" width="50" height="36" fill="#f4784f"/><rect x="200" y="190" width="50" height="36" fill="#fbf1e2"/><rect x="250" y="190" width="50" height="36" fill="#f4784f"/><rect x="330" y="226" width="40" height="36" fill="#fbf1e2"/></g>
+<g stroke="#1d2230" stroke-width="6" fill="none" stroke-linecap="round"><path d="M450 330V150M510 330V150M450 150H330M450 150H530M450 215H510M450 260H510"/></g><path d="M330 150v50" stroke="#1d2230" stroke-width="3"/><rect x="316" y="196" width="28" height="18" fill="#a3b26f" stroke="#1d2230" stroke-width="3"/>
+<path d="M0 360C150 335 330 365 600 345V420H0Z" fill="#a3b26f"/><g fill="#f4784f"><circle cx="40" cy="352" r="16"/><circle cx="70" cy="356" r="13"/><circle cx="110" cy="350" r="14"/><circle cx="520" cy="352" r="15"/><circle cx="552" cy="347" r="17"/><circle cx="585" cy="350" r="14"/></g></svg></div></header>
+<section id="problem"><p class="mono">The problem</p><h2>A ship gets <em>5 to 7 minutes</em> at the berth.</h2><p class="lead">Docks, cranes, trucks, drivers and dispatch are still mostly coordinated by hand, in silos. One late resource delays everything behind it.</p>
+<div class="g3"><div class="card"><div class="num">5–7 min</div><h3>Tiny window</h3><p>All loading and unloading has to fit in it, so small delays ripple through the whole port.</p></div>
+<div class="card"><div class="num">7</div><h3>Handoffs by hand</h3><p>Ship, dock, crane, vehicle, driver, warehouse and dispatch teams rarely share one live picture.</p></div>
+<div class="card"><div class="num">96→48.84 h</div><h3>Room to improve</h3><p>India’s major ports halved average vessel turnaround from 2014 to FY 2025-26. Coordination is the next gain. Source: Logistics Insider.</p></div></div></section>
+<section id="how"><p class="mono">How it works</p><h2>From ship arrival to <em>dispatch</em>, one connected flow.</h2>
+<div class="flow"><span>Ship arrives</span><i>→</i><span>Dock allocation</span><i>→</i><span>Crane assignment</span><i>→</i><span>Vehicle allocation</span><i>→</i><span>Driver assignment</span><i>→</i><span>Warehouse</span><i>→</i><span>Rail / road dispatch</span></div>
+<div class="g3"><div class="card"><h3>1 · Live digital twin</h3><p>Ships, berths, cranes, trucks and the yard queue mirrored in real time on one map.</p></div><div class="card"><h3>2 · Explainable allocation</h3><p>Every choice is scored on distance, equipment health, priority and driver fatigue, and the reason is shown to the operator.</p></div><div class="card"><h3>3 · What-if testing</h3><p>Fail a crane, close a berth or add a surge of priority ships and see how the plan responds.</p></div></div></section>
+<section id="demo"><p class="mono">Live demo</p><h2>Same day. <em>Two ways</em> to run a port.</h2>
+<p class="lead">Both ports below receive identical ships. One tick is calibrated to about 5 seconds so that a typical ship spends roughly 6 minutes at the berth, as in the problem brief; this is a model setting, not a measurement. The left one is first-come, first-served; the right one is run by PortSync. Ship colours show priority (blue low, yellow medium, red high). Orange cranes and trucks are busy.</p>
+<div class="bar"><button class="btn s" id="play">Pause</button><select id="spd"><option value="1">1×</option><option value="3" selected>3×</option><option value="8">8×</option></select><button class="btn s" id="nd">New day</button><span id="st"></span></div>
+<div class="bar"><b>What if…</b><button class="btn s w" data-e="crane">Crane 2 fails</button><button class="btn s w" data-e="berth">Berth 2 closed</button><button class="btn s w" data-e="surge">3 priority ships arrive</button></div>
+<div class="g2" style="margin-top:0"><div class="card"><h2>Manual (first-come, first-served)</h2><canvas id="a" width="480" height="300"></canvas><p class="mono" id="ha"></p></div><div class="card"><h2>PortSync (scored allocation)</h2><canvas id="b" width="480" height="300"></canvas><p class="mono" id="hb"></p></div></div>
+<div class="g2"><div class="card tw"><h2>Results (lower is better)</h2><table id="k"></table></div><div class="card"><h2>Why PortSync decided that</h2><ol id="log" reversed></ol></div></div>
+<div class="g2"><div class="card"><h2>Container tracker (PortSync side)</h2><p id="lc"></p><div class="bar"><input id="cs" placeholder="C12, BK… or BL…"><button class="btn s" id="cb">Track</button></div><p id="cr"></p></div><div class="card"><h2>Alerts: docking events and capacity limits</h2><ol id="al" reversed></ol></div></div><div class="g2"><div class="card tw"><h2>Ship arrivals and berth status</h2><div id="sh"></div></div><div class="card tw"><h2>Rail and road dispatch plan</h2><div id="dp"></div></div></div>
+<div class="g2"><div class="card tw"><h2>Fleet, driver and equipment registry (PortSync side)</h2><div id="reg"></div></div><div class="card"><h2>Throughput and rule-based insights (no ML)</h2><canvas id="ch" width="480" height="170"></canvas><ul id="ins" style="color:var(--mut);font-size:14px;padding-left:18px"></ul></div></div></section>
+<section id="results"><p class="mono">Measured impact</p><h2>What changed in <em>40 simulated days</em>.</h2><p class="lead">On average PortSync was better on every metric, and on 39 or 40 of the 40 days for each one. These come from our own simplified model with simulated data, not a real port.</p>
+<div class="g3" style="grid-template-columns:repeat(4,1fr)"><div class="card"><div class="num">−53%</div>priority-ship turnaround</div><div class="card"><div class="num">−16%</div>average ship turnaround</div><div class="card"><div class="num">−24%</div>crane idle and travel time</div><div class="card"><div class="num">−17%</div>truck distance (fuel proxy)</div></div></section>
+<section id="compare"><p class="mono">Compared with what exists</p><h2>Where PortSync <em>fits</em>.</h2><div class="card tw" style="margin-top:16px"><table class="cmp"><tr><th>Approach</th><th>What it does</th><th>Limitation</th><th>PortSync</th></tr>
+<tr><td>Manual coordination</td><td>People assign cranes, vehicles and drivers</td><td>Slow, siloed, no live view</td><td>Data-driven, one live view</td></tr>
+<tr><td>Berth and crane research (Bierwirth &amp; Meisel, 2010, 2015)</td><td>Optimisation models for the quay side</td><td>Models, not an operator tool</td><td>Extends to trucks, drivers and dispatch</td></tr>
+<tr><td>Digital twins for ports (arXiv, 2023)</td><td>Reviews twin concepts</td><td>Mostly survey level</td><td>A working twin with what-if testing</td></tr></table></div></section>
+<section id="team"><p class="mono">Team Foxbit</p><h2>Built by <em>three students</em>.</h2><div class="g3"><div class="card"><h3>Bipul Kumar</h3><p>Team leader</p></div><div class="card"><h3>Kimaya Jain</h3><p>Team member</p></div><div class="card"><h3>Akanksha Mishra</h3><p>Team member</p></div></div><p class="lead" style="margin-top:14px">Thakur College of Engineering and Technology (TCET), Mumbai</p></section>
+<footer class="foot"><div class="in"><div><b style="font:800 24px Fraunces,Georgia,serif">⚓ PortSync</b><p style="max-width:34ch">One live view of every ship, crane, truck and driver in the port.</p></div><div><p class="mono" style="color:#1d2230">Built for</p><p>NavUtkarsh × Leo Club of Tarapur<br>Hackathon 2026 · Online round</p><p><a href="#demo">Live demo</a> · <a href="#results">Results</a></p></div></div>
+<svg viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C60 20 160 10 240 45 290 5 420 0 470 50 560 20 700 30 740 70 800 20 960 15 1010 60 1090 40 1170 60 1200 80V200H0Z" fill="#fbf1e2"/><path d="M0 150C200 125 420 160 700 135 900 118 1050 140 1200 130V200H0Z" fill="#a3b26f"/><g fill="#f4784f"><circle cx="60" cy="140" r="14"/><circle cx="92" cy="143" r="12"/><circle cx="640" cy="140" r="15"/><circle cx="676" cy="134" r="13"/><circle cx="1010" cy="130" r="14"/><circle cx="1045" cy="128" r="16"/><circle cx="1085" cy="131" r="13"/></g><path d="M1120 140V95M1120 110l-18-14M1120 100l18-14" stroke="#6ba3dc" stroke-width="6"/><circle cx="1120" cy="80" r="26" fill="#6ba3dc"/></svg>
+<div class="cp">©2026 Team Foxbit. All data on this page is simulated.</div></footer>
+<script>
+//SIM-START
+const R=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const BX=[90,240,390],DX=[80,240,400],DN=['Rail','Warehouse','Road gate'];
+function mkShip(id,eta,cargo,prio){return{id,eta,cargo,todo:cargo,left:cargo,prio,st:'new',berth:-1,cranes:0}}
+function mkShips(seed){const r=R(seed);let e=0;return Array.from({length:14},(_,i)=>{e+=Math.floor(r()*14);return mkShip(i+1,e,5+Math.floor(r()*6),1+Math.floor(r()*3))})}
+class Sim{constructor(m,seed){this.m=m;this.t=0;this.ships=mkShips(seed);this.rr=0;this.berths=BX.map(x=>({x,ship:null,closed:false}));
+this.cranes=[60,180,300,420].map((x,i)=>({id:i+1,x,h:[1,.9,.75,.6][i],ship:null,wait:0,work:0,fail:false}));
+this.trucks=[40,120,200,280,360,440].map((x,i)=>({id:i+1,x,free:0,fuel:100,km:0,why:''}));this.drivers=[1,2,3,4,5].map(id=>({id,free:0,w:0}));this.q=[];this.cons=[];this.cn=0;this.wh=0;this.dq=[0,0,0];this.pend=[];this.h=[];this.sent=[0,0,0];this.al=[];this.cd={};this.k={bt:[],tp:[],ta:[],cw:[],idle:0,dist:0,del:0,occ:0,n:0};this.log=[]}
+alert(k,s,g=15){if((this.cd[k]===undefined?-99:this.cd[k])+g<=this.t){this.cd[k]=this.t;this.al.unshift('t'+this.t+': '+s);this.al.length=Math.min(this.al.length,8)}}
+note(s){if(this.m=='smart'){this.log.unshift('t'+this.t+': '+s);this.log.length=Math.min(this.log.length,7)}}
+health(){const w=this.ships.filter(s=>s.st=='wait').length,f=this.cranes.filter(c=>c.fail).length,cl=this.berths.filter(b=>b.closed).length,iw=this.dq[1]+this.pend.filter(p=>p.di==1).length;return Math.max(0,Math.round(100-15*Math.min(1,this.q.length/6)-Math.min(30,w*6)-10*f-8*cl-(iw>=10?15:0)))}
+fleet(){const t=this.t;return{tr:this.trucks.filter(k=>k.free<=t).length,cr:this.cranes.filter(c=>!c.fail).length}}
+get done(){return this.ships.every(s=>s.st=='done')}
+event(e){const t=this.t;if(e=='crane'){const c=this.cranes[1];if(!c.fail){c.fail=true;if(c.ship){c.ship.cranes--;if(c.work>0)c.ship.todo++;c.ship=null}c.work=0;this.note('Crane 2 failed: work re-planned onto the other cranes')}}
+if(e=='berth'){this.berths[1].closed=true;this.note('Berth 2 closed: new ships routed to B1 and B3')}
+if(e=='surge'){for(let i=0;i<3;i++)this.ships.push(mkShip(100+this.ships.length,t+1+i*2,8,3));this.note('3 priority ships added to the queue')}}
+step(){const t=++this.t,S=this.ships,sm=this.m=='smart',K=this.k;
+S.forEach(s=>{if(s.st=='new'&&s.eta<=t)s.st='wait'});
+const W=S.filter(s=>s.st=='wait');if(sm)W.sort((a,b)=>b.prio-a.prio||a.todo-b.todo);
+for(const s of W){const fr=this.berths.filter(b=>!b.ship&&!b.closed);if(!fr.length)break;let b=fr[0];
+if(sm){const ic=this.cranes.filter(c=>!c.fail&&!c.ship);if(ic.length){const f=q=>Math.min(...ic.map(c=>Math.abs(c.x-q.x)));b=fr.reduce((p,q)=>f(q)<f(p)?q:p)}}
+b.ship=s;s.dock=t;s.st='at';s.berth=this.berths.indexOf(b);this.alert('b'+s.id,'Ship S'+s.id+' docked at B'+(s.berth+1),0);this.note('Berth '+(s.berth+1)+' → S'+s.id+' (priority '+s.prio+', '+s.cargo+' boxes, nearest to an idle crane)')}
+const at=S.filter(s=>s.st=='at'&&s.todo>0),free=()=>this.cranes.filter(c=>!c.fail&&!c.ship);
+const put=(c,s)=>{c.ship=s;s.cranes++;c.wait=Math.ceil(Math.abs(c.x-BX[s.berth])/25);c.x=BX[s.berth];this.note('Crane '+c.id+' → S'+s.id+' (closest, health '+Math.round(c.h*100)+'%)')};
+if(sm){at.sort((a,b)=>b.prio-a.prio||b.todo-a.todo);for(const s of at){while(s.cranes<2){const f=free();if(!f.length)break;const bx=BX[s.berth];put(f.reduce((p,q)=>sc(q,bx)<sc(p,bx)?q:p),s)}}}
+else for(const c of free()){const s=at.find(s=>s.cranes<2);if(s)put(c,s)}
+function sc(c,bx){return Math.abs(c.x-bx)/25+(1-c.h)*10}
+for(const c of this.cranes){if(c.fail)continue;const s=c.ship;
+if(!s){if(at.length)K.idle++;continue}
+if(c.wait>0){c.wait--;K.idle++;continue}
+if(c.work>0){if(--c.work==0){s.left--;const o={id:'C'+(++this.cn),sid:s.id,p:s.prio,t0:t,bx:BX[s.berth],di:(s.id*7+s.left)%3,tA:0,tP:0,tL:0,dt:0,bk:'BK'+(4000+s.id*13+this.cn),bl:'BL'+(70000+s.id*31+this.cn*3),sens:this.cn%6==0,zone:'Z'+(1+this.cn%3)};this.q.push(o);this.cons.push(o)}continue}
+if(s.todo==0){s.cranes--;c.ship=null;continue}
+if(this.q.length>=6){K.idle++;continue}
+s.todo--;c.work=Math.ceil(4/c.h)}
+for(let i=0;i<this.q.length;){if(sm)this.q.sort((a,b)=>(b.p+(b.sens?1:0))-(a.p+(a.sens?1:0))||a.t0-b.t0);const it=this.q[i],fr=this.trucks.filter(k=>k.free<=t),dv=this.drivers.filter(d=>d.free<=t);if(!fr.length||!dv.length)break;
+const tk=sm?fr.reduce((p,q)=>Math.abs(q.x-it.bx)<Math.abs(p.x-it.bx)?q:p):fr[0];
+let di=it.di;const inW=this.dq[1]+this.pend.filter(p=>p.di==1).length;if(di==1&&inW>=(sm?10:12)){if(sm){di=2;this.note(it.id+' redirected to Road gate: warehouse near full ('+inW+'/12)')}else{i++;continue}}
+const d1=Math.abs(tk.x-it.bx),d2=Math.abs(it.bx-DX[di])+30;const dr=sm?dv.reduce((p,q)=>q.w<p.w?q:p):dv[0],n=Math.ceil((d1+d2)/20)+2;tk.free=t+n;dr.free=t+n;dr.w+=n;if(dr.w>=30){dr.free+=8;dr.w=0;this.note('Driver '+dr.id+' sent to rest after a long duty')}tk.x=DX[di];tk.fuel-=(d1+d2)/50;tk.km+=n;tk.why='on trip';if(tk.fuel<25){tk.free+=5;tk.fuel=100;tk.why='refuelling';this.alert('f'+tk.id,'Truck '+tk.id+' refuelling')}if(tk.km>=60){tk.free+=8;tk.km=0;tk.why='in maintenance';this.alert('m'+tk.id,'Truck '+tk.id+' in scheduled maintenance')}K.dist+=d1+d2;K.cw.push(t-it.t0);K.del++;it.tA=t;it.tP=t+Math.ceil(d1/20);it.tL=it.tP+2;it.dt=t+n;it.di=di;this.pend.push({dt:t+n,di});it.etd=di==0?Math.ceil((t+n)/15)*15:di==2?Math.ceil((t+n)/5)*5:t+n+3;it.tk=tk.id;it.dr=dr.id;if(it.p==3||it.sens)this.note(it.id+(it.sens?' (sensitive)':' (priority 3)')+' → Truck '+tk.id+' + Driver '+dr.id+' → '+DN[di]+', pickup t'+it.tP+', dispatch about t'+it.etd);this.q.splice(i,1)}
+for(const b of this.berths)if(b.ship&&b.ship.left==0){b.ship.st='done';K.bt.push(t-b.ship.dock);K.ta.push(t-b.ship.eta);if(b.ship.prio==3)K.tp.push(t-b.ship.eta);this.alert('d'+b.ship.id,'Ship S'+b.ship.id+' departed (turnaround '+(t-b.ship.eta)+' ticks)',0);b.ship=null}
+K.n++;K.occ+=this.berths.filter(b=>b.ship).length;for(const p of this.pend.filter(p=>p.dt<=t))this.dq[p.di]++;this.pend=this.pend.filter(p=>p.dt>t);if(t%3==0&&this.dq[1]>0){this.dq[1]--;this.sent[1]++}
+if(t%15==0&&this.dq[0]>0){const k=Math.min(this.dq[0],10);this.dq[0]-=k;this.sent[0]+=k;this.alert('rail'+t,'Train departed with '+k+' containers',0)}
+if(t%5==0&&this.dq[2]>0){const k=Math.min(this.dq[2],4);this.dq[2]-=k;this.sent[2]+=k;this.alert('gate'+t,'Gate pass issued for '+k+' trucks leaving by road',0)}
+this.h.push(K.ta.length);this.cons.filter(c=>c.sens&&!c.dt&&t-c.t0>=8).forEach(c=>this.alert('s'+c.id,'Sensitive container '+c.id+' waiting '+(t-c.t0)+' ticks in zone '+c.zone,40));
+const iw=this.dq[1]+this.pend.filter(p=>p.di==1).length;if(iw>=10)this.alert('wh','Warehouse at '+Math.round(iw/12*100)+'% capacity');if(this.q.length>=6)this.alert('yq','Yard queue full: cranes are blocked');const wt=S.filter(s=>s.st=='wait').length;if(wt>=3)this.alert('wt',wt+' ships waiting at anchor')}
+get m2(){const a=x=>x.length?x.reduce((p,q)=>p+q,0)/x.length:0,K=this.k;return{bt:a(K.bt)/12,occ:K.n?K.occ/(K.n*3)*100:0,tp:a(K.tp),ta:a(K.ta),cw:a(K.cw),idle:K.idle,dist:K.dist,del:K.del,ships:K.ta.length}}}
+//SIM-END
+let seed=7,A,B,run=true;const $=id=>document.getElementById(id);
+function reset(){A=new Sim('base',seed);B=new Sim('smart',seed);$('log').innerHTML=''}
+function draw(cv,s){const g=cv.getContext('2d'),W=cv.width,H=cv.height,C=getComputedStyle(document.documentElement),v=n=>C.getPropertyValue(n).trim();
+g.clearRect(0,0,W,H);g.fillStyle=v('--water');g.fillRect(0,0,W,70);g.fillStyle=v('--quay');g.fillRect(0,70,W,8);g.font='12px Arial,sans-serif';
+s.berths.forEach((b,i)=>{g.strokeStyle=b.closed?'#e03131':v('--mut');g.lineWidth=1.5;g.strokeRect(b.x-45,16,90,50);g.fillStyle=v('--mut');g.fillText('B'+(i+1)+(b.closed?' maintenance':''),b.x-43,12);
+if(b.ship){g.fillStyle=['','#74c0fc','#ffd43b','#ff8787'][b.ship.prio];g.fillRect(b.x-41,24,82,34);g.fillStyle='#111';g.fillText('S'+b.ship.id+'  '+b.ship.left+' left',b.x-36,45)}});
+g.fillStyle=v('--ink');g.fillText('Waiting at anchor: '+s.ships.filter(x=>x.st=='wait').length,8,92);
+s.cranes.forEach(c=>{g.fillStyle=c.fail?'#e03131':c.ship?v('--acc'):v('--mut');g.fillRect(c.x-11,70,22,22);g.fillStyle='#fff';g.fillText(c.id,c.x-3,86)});
+s.q.slice(0,14).forEach((q,i)=>{g.fillStyle=['','#74c0fc','#ffd43b','#ff8787'][q.p];g.fillRect(10+i*16,104,12,12)});g.fillStyle=v('--mut');g.fillText('yard queue: '+s.q.length+' · drivers on duty: '+s.drivers.filter(d=>d.free>s.t).length+'/5',10,132);
+s.trucks.forEach(k=>{g.fillStyle=k.free>s.t?v('--acc'):v('--mut');g.beginPath();g.arc(k.x,170+k.id%3*24,7,0,7);g.fill()});
+DX.forEach((x,i)=>{g.strokeStyle=v('--ok');g.strokeRect(x-54,H-40,108,28);g.fillStyle=v('--ink');g.textAlign='center';g.fillText(DN[i]+(i==1?' '+(s.dq[1]+s.pend.filter(p=>p.di==1).length)+'/12':''),x,H-22);g.textAlign='left'})}
+function kpi(){const a=A.m2,b=B.m2,rows=[['Avg ship turnaround (ticks)','ta'],['Priority-3 ship turnaround','tp'],['Avg container wait (ticks)','cw'],['Crane idle / travel (ticks)','idle'],['Truck distance (fuel proxy)','dist'],['Avg time at berth (min, calibrated)','bt'],['Dock occupancy (%, info only)','occ',1]];
+let h='<tr><th></th><th>Manual</th><th>PortSync</th><th>Change</th></tr>';
+for(const[n,k,nc]of rows){const d=a[k]?(b[k]-a[k])/a[k]*100:0;h+='<tr><td>'+n+'</td><td>'+Math.round(a[k]*10)/10+'</td><td>'+Math.round(b[k]*10)/10+'</td><td class="'+(d<0&&!nc?'win':'')+'">'+(d>0?'+':'')+d.toFixed(0)+'%</td></tr>'}
+h+='<tr><td>Ships completed</td><td>'+a.ships+'</td><td>'+b.ships+'</td><td></td></tr>';$('k').innerHTML=h;
+$('log').innerHTML=B.log.map(x=>'<li>'+x+'</li>').join('');$('st').textContent=(A.done&&B.done?'Day complete. ':'')+'Tick '+B.t;track()}
+const tb=(h,r)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr>'+x.map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('')+'</table>';
+function track(){const t=B.t,C=B.cons,n=f=>C.filter(f).length,st=c=>!c.dt?'waiting in the yard queue (zone '+c.zone+')':t<c.tP?'allocated, truck on its way':t<c.tL?'in loading slot':t<c.dt?'in transit to '+DN[c.di]:'delivered to '+DN[c.di]+', dispatch about t'+c.etd;
+$('lc').innerHTML='Waiting <b>'+n(c=>!c.dt)+'</b> → Allocated <b>'+n(c=>c.dt&&t<c.tP)+'</b> → Loading slot <b>'+n(c=>c.dt&&t>=c.tP&&t<c.tL)+'</b> → In transit <b>'+n(c=>c.dt&&t>=c.tL&&t<c.dt)+'</b> → Delivered <b>'+n(c=>c.dt&&t>=c.dt)+'</b>';
+const q=$('cs').value.trim().toUpperCase(),c=C.find(x=>x.id==q||x.bk==q||x.bl==q);
+$('cr').textContent=!q?'Search by container ID (C1), booking number (BK…) or bill of lading (BL…).':c?c.id+' · '+c.bk+' · '+c.bl+' · ship S'+c.sid+' · priority '+c.p+(c.sens?' · sensitive cargo (simulated reefer, 4°C, OK)':'')+' · '+st(c)+(c.dt?' · Truck '+c.tk+', Driver '+c.dr:''):'No match for '+q+' yet.';
+$('al').innerHTML=B.al.map(x=>'<li>'+x+'</li>').join('');panels()}
+function panels(){const t=B.t,iw=B.dq[1]+B.pend.filter(p=>p.di==1).length;
+$('reg').innerHTML='<b>Trucks</b>'+tb(['ID','Fuel','Service','Status'],B.trucks.map(k=>[k.id,Math.round(k.fuel)+'%',Math.round(k.km/60*100)+'% used',k.free>t?k.why||'on trip':'available']))+'<b>Drivers</b>'+tb(['ID','Worked','Status'],B.drivers.map(d=>[d.id,d.w+'/30',d.free>t?(d.w==0?'resting':'driving'):'available']))+'<b>Cranes</b>'+tb(['ID','Health','Status'],B.cranes.map(c=>[c.id,Math.round(c.h*100)+'%',c.fail?'failed':c.ship?'working S'+c.ship.id:'idle']));
+$('sh').innerHTML=tb(['Ship','ETA','Priority','Boxes','Status'],B.ships.filter(s=>s.st!='done').slice(0,7).map(s=>['S'+s.id,'t'+s.eta,s.prio,s.cargo,s.st=='at'?'at B'+(s.berth+1)+' ('+s.left+' left)':s.st=='wait'?'waiting':'arriving']))+'<p>'+B.berths.map((b,i)=>'B'+(i+1)+': '+(b.closed?'under maintenance':b.ship?'occupied by S'+b.ship.id:'vacant')).join(' · ')+'</p>';
+$('dp').innerHTML=tb(['Route','Waiting','Next departure','Sent'],[['Rail',B.dq[0],'train in '+(15-t%15)+' ticks (max 10)',B.sent[0]],['Road gate',B.dq[2],'gate batch in '+(5-t%5)+' ticks (max 4)',B.sent[2]],['Warehouse',iw+'/12',iw>=10?'near full, new boxes redirect':'accepting',B.sent[1]]]);
+const a=A.m2,b=B.m2;$('ins').innerHTML=['By tick '+t+', PortSync finished '+b.ships+' ships and manual finished '+a.ships+'.',a.idle?'Crane idle and travel time is '+Math.round((1-b.idle/a.idle)*100)+'% lower with PortSync.':'','Current bottleneck: '+(B.q.length>=6?'yard queue is full, trucks are the limit':B.ships.filter(s=>s.st=='wait').length>=3?'berth availability':'none, flow looks healthy')+'.'].filter(Boolean).map(x=>'<li>'+x+'</li>').join('')}
+function chart(){const cv=$('ch'),g=cv.getContext('2d'),W=cv.width,H=cv.height,C=getComputedStyle(document.documentElement),v=n=>C.getPropertyValue(n).trim(),m=Math.max(A.h.length,B.h.length,30),mx=Math.max(14,A.ships.length,B.ships.length);g.clearRect(0,0,W,H);g.strokeStyle=v('--line');g.lineWidth=1;for(let i=0;i<=2;i++){g.beginPath();g.moveTo(30,10+i*(H-34)/2);g.lineTo(W-8,10+i*(H-34)/2);g.stroke()}
+g.font='11px Arial';g.fillStyle=v('--mut');g.fillText('ships done',2,9);g.fillText('grey: manual',40,H-4);g.fillStyle=v('--acc');g.fillText('orange: PortSync',130,H-4);
+[[A,v('--mut')],[B,v('--acc')]].forEach(([s,c])=>{g.strokeStyle=c;g.lineWidth=2.5;g.beginPath();s.h.forEach((y,i)=>{const px=30+i/m*(W-40),py=H-24-y/mx*(H-34);i?g.lineTo(px,py):g.moveTo(px,py)});g.stroke()})}
+const cap=x=>'Port health '+x.health()+'/100 · trucks available '+x.fleet().tr+'/6 · cranes available '+x.fleet().cr+'/4';
+function tick(){if(!run||(A.done&&B.done)){return}const n=+$('spd').value;for(let i=0;i<n;i++){if(!A.done)A.step();if(!B.done)B.step()}paint()}
+function paint(){draw($('a'),A);draw($('b'),B);kpi();chart();$('ha').textContent=cap(A);$('hb').textContent=cap(B)}
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'Pause':'Play'};
+$('nd').onclick=()=>{seed=Math.floor(Math.random()*9000)+1;reset();paint()};
+document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{A.event(b.dataset.e);B.event(b.dataset.e);paint()});
+$('cb').onclick=track;reset();paint();setInterval(tick,120);
+</script></body></html>
